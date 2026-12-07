@@ -33,6 +33,7 @@ export const WHATSAPP_MESSAGES = {
   destaque: `Oi, Matheus! Vi o Site Essencial de ${ESSENTIAL_PRICE} e quero ver uma prévia. Meu negócio é`,
   divulgacao: `Oi, Matheus! Vi o pacote ${COMMERCIAL_OFFERS.divulgacao.name} de ${formatOfferPrice(COMMERCIAL_OFFERS.divulgacao.price)} na página da Mello e quero um site com divulgação. Meu negócio é`,
   campanha: `Oi, Matheus! Vi o pacote ${COMMERCIAL_OFFERS.campanha.name} de ${formatOfferPrice(COMMERCIAL_OFFERS.campanha.price)} na página da Mello e quero planejar minha campanha. Minha oferta é`,
+  viana: 'Oi, Matheus! Vi o site da Marcenaria Viana e queria um orçamento para minha empresa.',
   projetos: "Oi, Matheus! Vi os projetos no site e quero algo assim pro meu negócio. Ele é",
   final: "Oi, Matheus! Vim pelo site da Agência Mello e quero conversar sobre um projeto. Preciso de",
   flutuante: "Oi, Matheus! Vim pelo site e queria tirar uma dúvida.",

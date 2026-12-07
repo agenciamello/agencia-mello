@@ -611,6 +611,7 @@ export function useStudioMotion(root: RefObject<HTMLDivElement | null>, route: s
         }
 
         if (route.startsWith('/projetos/')) {
+          const mobileViana = isMobile && route.replace(/\/$/, '') === '/projetos/viana-planejados';
           const head = scope.querySelector<HTMLElement>('.case-head');
           if (head) {
             const back = head.querySelector<HTMLElement>(':scope > .text-link');
@@ -621,8 +622,8 @@ export function useStudioMotion(root: RefObject<HTMLDivElement | null>, route: s
             if (back) tl.fromTo(back, { x: -16, opacity: .2 }, { x: 0, opacity: 1, duration: .4 }, 0);
             if (meta) tl.fromTo(meta, { y: 14, opacity: .18 }, { y: 0, opacity: 1, duration: .44 }, .06);
             if (title) tl.fromTo(title,
-              { y: isMobile ? 30 : 46, opacity: .08, filter: 'blur(10px)' },
-              { y: 0, opacity: 1, filter: 'blur(0px)', duration: isMobile ? .68 : .82 }, .12);
+              { y: mobileViana ? 12 : isMobile ? 30 : 46, opacity: mobileViana ? .8 : .08, filter: mobileViana ? 'none' : 'blur(10px)' },
+              { y: 0, opacity: 1, filter: 'blur(0px)', duration: mobileViana ? .4 : isMobile ? .68 : .82 }, .12);
             if (intro) tl.fromTo(intro,
               { y: 22, opacity: .18 }, { y: 0, opacity: 1, duration: .58 }, .32);
           }
@@ -634,7 +635,7 @@ export function useStudioMotion(root: RefObject<HTMLDivElement | null>, route: s
               { clipPath: 'inset(0 0 12% 0)', y: 26, opacity: .56 },
               { clipPath: 'inset(0 0 0% 0)', y: 0, opacity: 1, duration: .86, ease: MOTION.ease,
                 scrollTrigger: { trigger: figure, start: 'top 90%', once: true } });
-            if (image) gsap.fromTo(image,
+            if (image && !mobileViana) gsap.fromTo(image,
               { yPercent: -2, scale: 1.035 },
               { yPercent: 2, scale: 1.035, ease: 'none',
                 scrollTrigger: { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: .8 } });
