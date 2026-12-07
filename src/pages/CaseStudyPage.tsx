@@ -57,6 +57,7 @@ export function CaseStudyPage(){
         <div>
           <span className="micro">Transparência</span>
           <p>{commercial.note}</p>
+          {published && <figure style={{margin: "1rem 0"}}><blockquote style={{margin: 0}}>“Acertei na decisão.”</blockquote><figcaption>Marcenaria Viana · Nova Iguaçu</figcaption></figure>}
         </div>
         <a href={commercial.previewUrl} target="_blank" rel="noreferrer" className="text-link">{published ? 'Visitar o site da marcenaria' : 'Visitar demonstração'} <ArrowUpRight size={17} aria-hidden="true"/></a>
         <Link to={`/projetos/${next.slug}`} className="text-link">Próximo projeto: {next.name} ↗</Link>
