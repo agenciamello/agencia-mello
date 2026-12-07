@@ -24,7 +24,7 @@ const folder = process.env.CLARITY_ARTIFACTS || 'artifacts/sprint-clareza';
       await expect(offer).toContainText(/R\$\s*500,00/);
       await expect(offer).toContainText('em até 3x');
       await expect(page.locator('.experience-services')).toHaveCount(0);
-      await expect(page.locator('#servico-web .commercial-project-grid')).toContainText('Viana Planejados');
+      await expect(page.locator('#servico-web .commercial-project-grid')).toContainText('Marcenaria Viana');
       await expect(page.locator('#servico-web .commercial-project-grid')).toContainText('Du-Rio Planejados');
       await expect(page.locator('#servico-marca')).toContainText('Estudo conceitual');
       await expect(page.locator('#servico-conteudo')).toContainText('Design para eventos');
@@ -86,10 +86,10 @@ const folder = process.env.CLARITY_ARTIFACTS || 'artifacts/sprint-clareza';
       }
       const text=await page.locator('body').innerText();
       assert.match(text,/R\$ 500,00/,`Preço vigente em ${route}`);
-      // O valor antigo só pode permanecer na referência anterior identificada.
+      assert.doesNotMatch(text, /R\$\s?297,00/);
       for (const anchor of await page.locator('a[href*="wa.me"]').all()) {
         const message=new URL(await anchor.getAttribute('href')).searchParams.get('text');
-        assert.doesNotMatch(message || '',/R\$\s?500/);
+        assert.doesNotMatch(message || '',/R\$\s?297/);
       }
       if (route==='/site-essencial') {
         assert.match(await page.title(),/R\$ 500,00/);
