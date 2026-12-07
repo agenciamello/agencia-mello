@@ -64,7 +64,7 @@ async function tapSwipe(page, cdp, horizontal) {
       await expect(page.locator('#site-chapter-heading')).toHaveAccessibleName('Apresente seus serviços. Facilite o pedido de orçamento com um site próprio!');
       await expect(page.locator('#servico-web .solution-chapter-heading > p')).toHaveText('Seu negócio aparecendo nas pesquisas com um site próprio, informações claras, versão para celular e WhatsApp em destaque.');
       await expect(page.locator('.social-service-details .micro').first()).toHaveText('Artes para o dia a dia da sua marca nas redes sociais');
-      await expect(page.locator('#brand-chapter-heading')).toHaveAccessibleName('Tenha Uma marca que seu cliente reconhece.');
+      await expect(page.locator('#brand-chapter-heading')).toHaveAccessibleName('Tenha uma marca que seu cliente reconhece.');
 
       for (const [name, intent] of [['Quero minha prévia grátis', /500|prévia/i], ['Pedir artes para minhas redes', /artes para redes sociais/i]]) {
         const cta = page.getByRole('link', { name, exact: true });
