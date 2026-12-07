@@ -28,7 +28,7 @@ A agência combina design e tecnologia com atendimento direto de Matheus Mello, 
 ## Capabilities and Constraints
 
 - Serviços principais: sites e presença digital, identidade visual e conteúdo visual.
-- O Site Essencial custa R$ 297,00, em até 3x de R$ 99,00. O preço anterior confirmado de R$ 500,00 aparece somente como referência anterior identificada (De / por somente).
+- O Site Essencial custa R$ 500,00, em até 3x. Manter até a agência atingir cinco clientes e então revisar o preço com Matheus.
 - O Site Essencial inclui uma página com até seis seções, versão responsiva, integração com WhatsApp e até duas rodadas de ajustes.
 - A prévia antes do pagamento é uma característica confirmada do Site Essencial, não uma promessa automática para todos os serviços.
 - Site + Divulgação: R$ 697,00, uma página responsiva de até seis seções com WhatsApp, três criativos estáticos originais adaptados para Feed e Stories (seis arquivos) e roteiro inicial de atendimento no WhatsApp adaptado ao negócio.
@@ -107,7 +107,7 @@ O usuário aprovou a implementação da copy curta e dos três pacotes. Esta dec
 
 - Capacidade: quem visita identifica os serviços na abertura, encontra as prévias comerciais antes da oferta do Site Essencial, dentro do capítulo de sites e inicia uma conversa coerente com seu projeto.
 - Superfícies: home, contato compartilhado, Site Essencial, páginas locais, FAQs, termos, mensagens de WhatsApp e metadata/JSON-LD.
-- Contrato comercial: preço vigente R$ 297,00, até 3x de R$ 99,00, aprovado pelo usuário. A apresentação de redução usa “De R$ 500,00 / Por somente R$ 297,00”. Não há prazo promocional, juros, escassez ou novo escopo confirmados.
+- Site Essencial por R$ 500,00, em até 3x, com pagamento após aprovação da prévia.
 - Contato: seleção opcional de site, identidade visual, redes ou eventos; sem seleção, mensagem geral sobre um projeto. A seleção muda somente o texto inicial do WhatsApp, sem envio automático.
 - Invariantes: prévia gratuita e pagamento após aprovação pertencem ao Site Essencial; outros serviços recebem orçamento. Preservar rotas, identidade, portfólio factual, túnel e Behance.
 - Dados: `src/data/essentialOffer.js` é a fonte única do preço, parcelamento e moeda, compartilhada com a geração estática para busca.
