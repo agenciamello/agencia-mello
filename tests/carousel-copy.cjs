@@ -66,7 +66,7 @@ async function tapSwipe(page, cdp, horizontal) {
       await expect(page.locator('.social-service-details .micro').first()).toHaveText('Artes para o dia a dia da sua marca nas redes sociais');
       await expect(page.locator('#brand-chapter-heading')).toHaveAccessibleName('Tenha Uma marca que seu cliente reconhece.');
 
-      for (const [name, intent] of [['Quero minha prévia grátis', /297|prévia/i], ['Pedir artes para minhas redes', /artes para redes sociais/i]]) {
+      for (const [name, intent] of [['Quero minha prévia grátis', /500|prévia/i], ['Pedir artes para minhas redes', /artes para redes sociais/i]]) {
         const cta = page.getByRole('link', { name, exact: true });
         const href = new URL(await cta.getAttribute('href'));
         assert.equal(href.origin, 'https://wa.me');
