@@ -20,10 +20,9 @@ const folder = process.env.CLARITY_ARTIFACTS || 'artifacts/sprint-clareza';
       await expect(page.locator('.hero-description')).toHaveText('Criamos sites, identidade visual e artes para redes sociais e eventos.');
       const offer = page.locator('#oferta-site-essencial');
       await expect(offer).toHaveCount(1);
-      await expect(offer).toContainText(/De\s*R\$\s*500,00/);
-      await expect(offer).toContainText(/Por somente/);
-      await expect(offer).toContainText(/R\$\s*297,00/);
-      await expect(offer).toContainText('em até 3x de R$ 99,00');
+      await expect(offer.locator('del')).toHaveCount(0);
+      await expect(offer).toContainText(/R\$\s*500,00/);
+      await expect(offer).toContainText('em até 3x');
       await expect(page.locator('.experience-services')).toHaveCount(0);
       await expect(page.locator('#servico-web .commercial-project-grid')).toContainText('Viana Planejados');
       await expect(page.locator('#servico-web .commercial-project-grid')).toContainText('Du-Rio Planejados');
@@ -86,18 +85,17 @@ const folder = process.env.CLARITY_ARTIFACTS || 'artifacts/sprint-clareza';
         for (const details of await page.locator('details').all()) await details.evaluate(el => el.open=true);
       }
       const text=await page.locator('body').innerText();
-      assert.match(text,/R\$ 297,00/,`Preço vigente em ${route}`);
+      assert.match(text,/R\$ 500,00/,`Preço vigente em ${route}`);
       // O valor antigo só pode permanecer na referência anterior identificada.
-      assert.doesNotMatch(text.replaceAll('De R$ 500,00',''),/R\$\s?500/);
       for (const anchor of await page.locator('a[href*="wa.me"]').all()) {
         const message=new URL(await anchor.getAttribute('href')).searchParams.get('text');
         assert.doesNotMatch(message || '',/R\$\s?500/);
       }
       if (route==='/site-essencial') {
-        assert.match(await page.title(),/R\$ 297,00/);
-        assert.match(await page.locator('meta[name="description"]').getAttribute('content'),/R\$ 297,00/);
+        assert.match(await page.title(),/R\$ 500,00/);
+        assert.match(await page.locator('meta[name="description"]').getAttribute('content'),/R\$ 500,00/);
         const graph=JSON.parse(await page.locator('script[data-seo-jsonld]').textContent())['@graph'];
-        assert.equal(graph.find(item=>item.name==='Site Essencial').offers.price,'297');
+        assert.equal(graph.find(item=>item.name==='Site Essencial').offers.price,'500');
         assert.equal(graph.find(item=>item.name==='Site Essencial').offers.priceCurrency,'BRL');
         await page.screenshot({path:`${folder}/essencial-320.png`});
       }
