@@ -83,9 +83,9 @@ export function SiteEssentialOffer() {
       <dl>
         <div><dt>Como funcionam Divulgação e Campanha?</dt><dd>{COMMERCIAL_PAYMENT} {COMMERCIAL_REVISIONS} A prévia gratuita antes da contratação é exclusiva do Site Essencial.</dd></div>
         <div><dt>O que preciso enviar?</dt><dd>Informações do negócio, imagens e acessos necessários. Cada criativo é uma composição estática original em dois formatos, Feed e Stories.</dd></div>
-        <div><dt>Domínio, hospedagem e prazo?</dt><dd>Domínio contratado à parte. Hospedagem sem mensalidade no plano gratuito, dentro dos limites do serviço. Qualquer mudança de plano é combinada antes. O prazo é confirmado conforme materiais, aprovações e agenda.</dd></div>
+        <div><dt>Domínio, hospedagem e prazo?</dt><dd>O domínio é contratado à parte. A hospedagem pode começar no plano gratuito. Combinamos a data de entrega com você.</dd></div>
         <div><dt>O que cobre o acompanhamento da Campanha?</dt><dd>Correções de falhas técnicas da entrega por {campanha.supportDays} dias após a publicação. Mudanças de conteúdo, novas funções e serviços recorrentes recebem orçamento próprio.</dd></div>
-        <div><dt>O que a medição acompanha?</dt><dd>Visitas e cliques no WhatsApp, com Analytics e Pixel nas contas do cliente e testes dos eventos. Um clique não comprova conversa ou venda. Gestão e verba de anúncios, CRM e relatórios recorrentes têm escopo separado.</dd></div>
+        <div><dt>O que a medição acompanha?</dt><dd>No Site para Campanha, você acompanha quantas pessoas visitam a página e quantas clicam para chamar no WhatsApp.</dd></div>
       </dl>
       <Link to="/termos-de-uso" className="package-terms-link">Ler todas as condições <span aria-hidden="true">↗</span></Link>
     </details>

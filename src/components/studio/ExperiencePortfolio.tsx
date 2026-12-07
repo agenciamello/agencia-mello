@@ -66,6 +66,7 @@ export function ExperiencePortfolio() {
             <span>{project.category} · {project.location}{project.slug === 'viana-planejados' ? ' · Site publicado' : ''}</span>
             <h5>{project.name}</h5>
             <p>{project.intro}</p>
+            {project.slug === 'viana-planejados' && <figure style={{margin: "1rem 0"}}><blockquote style={{margin: 0}}>“Acertei na decisão.”</blockquote><figcaption>Marcenaria Viana · Nova Iguaçu</figcaption></figure>}
             <Link to={`/projetos/${project.slug}`} className="project-detail-link">{project.slug === 'viana-planejados' ? 'Ver site entregue' : 'Ver proposta'} <ArrowUpRight size={18} aria-hidden="true"/></Link>
           </div>
         </article>)}
