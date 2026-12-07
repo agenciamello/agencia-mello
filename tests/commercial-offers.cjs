@@ -7,7 +7,7 @@ const {pathToFileURL} = require('node:url');
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4176').replace(/\/$/, '');
 const output = process.env.COMMERCIAL_ARTIFACTS || 'artifacts/sprint-vendas';
 const offers = [
-  {id:'essencial', name:'Site Essencial', price:'297', display:'R$ 297,00', cta:'Quero minha prévia grátis'},
+  {id:'essencial', name:'Site Essencial', price:'500', display:'R$ 500,00', cta:'Quero minha prévia grátis'},
   {id:'divulgacao', name:'Site + Divulgação', price:'697', display:'R$ 697,00', cta:'Quero meu site com divulgação'},
   {id:'campanha', name:'Site para Campanha', price:'1297', display:'R$ 1.297,00', cta:'Planejar minha campanha'},
 ];
@@ -76,7 +76,7 @@ async function toggleByKeyboard(page, selector, open, key = 'Enter') {
       await expect(page.locator('[data-offer="essencial"]')).toBeVisible();
       for (const id of ['divulgacao','campanha']) await expect(page.locator(`[data-offer="${id}"]`)).toBeHidden();
       const initialVisibleText = await page.locator('main').innerText();
-      assert.match(initialVisibleText,/R\$ 297,00/);
+      assert.match(initialVisibleText,/R\$ 500,00/);
       assert.doesNotMatch(initialVisibleText,/R\$ (?:697,00|1\.297,00)/,'Somente o preço Essencial aparece antes de abrir os outros pacotes');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Pacotes fechados sem overflow em ${width}px`);
       if ([1440,390,320].includes(width)) {
@@ -126,12 +126,12 @@ async function toggleByKeyboard(page, selector, open, key = 'Enter') {
         if (offer.id === 'essencial') {
           await expect(card).toContainText(/prévia privada e gratuita/i);
           await expect(card).toContainText(/pagamento após aprovação/i);
-          await expect(card).toContainText(/3x de R\$ 99,00/);
-          await expect(card).toContainText(/De R\$ 500,00/);
+          await expect(card).toContainText(/3x/);
+          await expect(card).not.toContainText(/De R\$ 500,00/);
           await expect(card).not.toContainText('50%');
         } else {
           await expect(card).toContainText('50% para iniciar e 50% antes da publicação');
-          await expect(card).not.toContainText(/prévia grátis|prévia gratuita|só pague se aprovar|3x de R\$ 99,00/i);
+          await expect(card).not.toContainText(/prévia grátis|prévia gratuita|só pague se aprovar|3x/i);
         }
       }
       assert.equal(new Set(messages).size,3,'Cada oferta produz uma conversa identificável sem envio automático');
@@ -208,7 +208,7 @@ async function toggleByKeyboard(page, selector, open, key = 'Enter') {
 
     await page.goto(`${base}/site-essencial`,{waitUntil:'networkidle'});
     const essentialPrices = structuredPrices(JSON.parse(await page.locator('script[data-seo-jsonld]').textContent()));
-    assert.ok(essentialPrices.some(item=>item.name==='Site Essencial' && item.price==='297' && item.currency==='BRL'));
+    assert.ok(essentialPrices.some(item=>item.name==='Site Essencial' && item.price==='500' && item.currency==='BRL'));
     assert.equal(essentialPrices.some(item=>item.price==='697' || item.price==='1297'),false,'Página Essencial não atribui outros preços ao produto');
 
     assert.deepEqual(errors,[]);
