@@ -9,6 +9,7 @@ import { SulSignPage } from './SulSignPage';
 export function CaseStudyPage(){
   const {slug}=useParams();
   const commercial=COMMERCIAL_PROJECTS.find(project=>project.slug===slug);
+  const published = commercial?.slug === 'viana-planejados';
   const concept=CASES.find(project=>project.slug===slug);
   const project=commercial || concept;
   const isCommercial=Boolean(commercial);
@@ -16,7 +17,7 @@ export function CaseStudyPage(){
   const fallbackTitle = slug === 'sulsign'
     ? 'SulSign | Sistema visual e divulgação | Agência Mello'
     : commercial
-    ? `${commercial.name} | Prévia comercial de site | Agência Mello`
+    ? `${commercial.name} | ${published ? 'Site de marcenaria em Nova Iguaçu' : 'Prévia comercial de site'} | Agência Mello`
     : concept
       ? `${concept.name} | Estudo conceitual | Agência Mello`
       : 'Projeto não encontrado | Agência Mello';
@@ -35,7 +36,7 @@ export function CaseStudyPage(){
       <section className="case-head wrap commercial-case-head">
         <Link to="/#projetos" className="text-link">← Todos os projetos</Link>
         <div className="section-top">
-          <SectionLabel number="Prévia comercial">{commercial.category}</SectionLabel>
+          <SectionLabel number={published ? 'Site publicado' : 'Prévia comercial'}>{commercial.category}</SectionLabel>
           <span className="micro">{commercial.location} · {commercial.status}</span>
         </div>
         <h1>{commercial.name}</h1>
@@ -43,11 +44,11 @@ export function CaseStudyPage(){
       </section>
       <figure className="case-figure wrap commercial-case-figure">
         <img src={commercial.image} alt={commercial.alt} width="1440" height="1000"/>
-        <figcaption>{commercial.category} · {commercial.location} · Prévia comercial</figcaption>
+        <figcaption>{commercial.category} · {commercial.location} · {published ? 'Estudo visual do projeto' : 'Prévia comercial'}</figcaption>
       </figure>
       <section className="case-story wrap">
         <SectionLabel number="01">O projeto</SectionLabel>
-        <div><h2>A proposta.</h2><p>{commercial.context}</p><p>{commercial.decision}</p></div>
+        <div><h2>{published ? 'O site entregue.' : 'A proposta.'}</h2><p>{commercial.context}</p><p>{commercial.decision}</p></div>
       </section>
       <section className="case-details wrap">
         {commercial.details.map(([title,copy],index)=><div key={title}><span className="micro">0{index+1}</span><h3>{title}</h3><p>{copy}</p></div>)}
@@ -57,13 +58,13 @@ export function CaseStudyPage(){
           <span className="micro">Transparência</span>
           <p>{commercial.note}</p>
         </div>
-        <a href={commercial.previewUrl} target="_blank" rel="noreferrer" className="text-link">Visitar demonstração <ArrowUpRight size={17} aria-hidden="true"/></a>
+        <a href={commercial.previewUrl} target="_blank" rel="noreferrer" className="text-link">{published ? 'Visitar o site da marcenaria' : 'Visitar demonstração'} <ArrowUpRight size={17} aria-hidden="true"/></a>
         <Link to={`/projetos/${next.slug}`} className="text-link">Próximo projeto: {next.name} ↗</Link>
       </div>
       <section className="copy-bridge wrap">
         <h2>Quer um site pro seu negócio?</h2>
         <p>Chama no WhatsApp e a gente começa pelo que sua empresa precisa comunicar.</p>
-        <ContactLink messageKey="projetos" className="text-link">Quero meu site <span aria-hidden="true">↗</span></ContactLink>
+        <ContactLink messageKey={published ? "viana" : "projetos"} className="text-link">{published ? "Quero um site assim para minha empresa" : "Quero meu site"} <span aria-hidden="true">↗</span></ContactLink>
       </section>
     </StudioShell>;
   }
