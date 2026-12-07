@@ -191,7 +191,7 @@ export function LocalSeoCityPage({ cityKey }: { cityKey: LocalSeoCityKey }) {
             <Link to={`/projetos/${project.slug}`} className="text-link">Ver projeto <ArrowUpRight size={17} aria-hidden="true"/></Link>
           </article>)}
         </div>
-        <p className="local-portfolio-note">Animalis Pet e Du-Rio são prévias comerciais desenvolvidas para negócios reais. Viana Planejados é uma prévia comercial em negociação. Resultados só são publicados quando houver dados reais.</p>
+        <p className="local-portfolio-note">Animalis Pet e Du-Rio são prévias comerciais desenvolvidas para negócios reais. O site da Marcenaria Viana foi entregue em Nova Iguaçu. Resultados só são publicados quando houver dados reais.</p>
       </div>
     </section>
 
