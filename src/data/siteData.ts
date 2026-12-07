@@ -384,7 +384,7 @@ export const SITE_ESSENCIAL_FAQS = [
   },
   {
     "q": "Domínio e hospedagem estão inclusos?",
-    "a": "Domínio .com.br é à parte, cerca de R$ 40/ano. Hospedagem sem mensalidade no plano gratuito da Netlify, dentro dos limites do plano."
+    "a": "Domínio .com.br é à parte, cerca de R$ 40/ano. A hospedagem pode começar no plano gratuito."
   },
   {
     "q": "O site vai aparecer no Google?",
